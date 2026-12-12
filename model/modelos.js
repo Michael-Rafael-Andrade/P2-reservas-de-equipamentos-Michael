@@ -5,7 +5,24 @@ class Participante extends Model { } // classe herdando de model
 
 Participante.init( // construtor com a definição dos atributos
     {
-
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+        },
+        nome: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        email: {
+            type: DataTypes.STRING,
+            allowNull: false,
+            unique: true,
+        },
+        telefone: {
+            type: DataTypes.STRING,
+            allowNull: true, // opcional (permite nulo)
+        },
     },
     {
         // configurações adicionais do modelo
@@ -21,7 +38,19 @@ class Espaco extends Model { } // classe herdando de model
 
 Espaco.init(
     {
-
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+        },
+        nome: {
+            type: DataTypes.STRING,
+            allowNull: false, // obrigatório
+        },
+        capacidade_pessoas: {
+            type: DataTypes.INTEGER,
+            allowNull: false, // obrigatório
+        },
     },
     {
         // configurações aidicionais do modelo
