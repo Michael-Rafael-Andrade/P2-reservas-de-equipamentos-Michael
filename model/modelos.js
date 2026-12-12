@@ -29,7 +29,7 @@ Participante.init( // construtor com a definição dos atributos
         sequelize, // para estabelecer conexão com BD
         freezeTableName: true, // nome da tabela igual o nome da classe
         createdAt: 'criado_em', // nome do atributo 'createdAt'
-        updatetAt: 'atualizado_em' // nome do atributo 'updatedAt'
+        updatedAt: 'atualizado_em' // nome do atributo 'updatedAt'
     },
 
 );
@@ -105,9 +105,44 @@ Reserva.init(
     },
 );
 
-// Relacionamento
+// Relacionamentos:
+// Relacionamento 1:N (Participante -> Reserva)
+Participante.hasMany(Reserva, {
+    foreignKey: {
+        name: 'participante_id',
+        allowNull: false,
+    },
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
+});
 
+Reserva.belongsTo(Participante, {
+    foreignKey: {
+        name: 'participante_id',
+        allowNull: false,
+    },
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
+});
 
+// Relacionamento 1:N (Espaco -> Reserva)
+Espaco.hasMany(Reserva, {
+    foreignKey: {
+        name: 'espaco_id',
+        allowNull: false,
+    },
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
+});
+
+Reserva.belongsTo(Espaco, {
+    foreignKey: {
+        name: 'espaco_id',
+        allowNull: false,
+    },
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
+});
 
 
 
@@ -119,4 +154,4 @@ sequelize.sync({ alter: true }).then(() => {
     console.error('Erro ao sincronizar modelos com o banco de dados: ', error);
 })
 
-module.exports = { Participante, Espaco };
+module.exports = { Participante, Espaco, Reserva };

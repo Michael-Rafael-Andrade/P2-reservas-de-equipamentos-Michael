@@ -4,35 +4,68 @@
 <head>
   <meta charset="utf-8">
   <title>{{titulo_pagina}}</title>
-  <!-- Importação do CSS offline do Bootstrap -->
-  <link rel="stylesheet" href="/stylesheets/bootstrap/bootstrap.min.css" />
-  <!-- Importação do CSS complementar da aplicação -->
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-  <!-- Configuração de design responsivo (Mobile First) -->
+  <!-- Configuracao responsiva Mobile First -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- CSS offline do Bootstrap 5 -->
+  <link rel="stylesheet" href="/stylesheets/bootstrap/bootstrap.min.css" />
+  <!-- CSS offline dos Bootstrap Icons (confira o
+       caminho exato dentro da pasta public/) -->
+  <link rel="stylesheet" href="/stylesheets/bootstrap-icons/bootstrap-icons.css" />
+  <!-- CSS complementar da aplicacao -->
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
-  <!-- Container principal do Bootstrap -->
-  <div class="container">
+  <!-- Barra de navegacao principal do sistema -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">
+        Reservas
+      </a>
 
-    <!-- Em desenvolvimento -->
-    <div>
-      <div class="navbar-nav">
-        <a class="nav-link" href="/"><i class="bi bi-house"></i> Home</a>
-        <a class="nav-link" href=""><i class="bi bi-file-plus"></i> Povoamento inicial</a>
-        <a class="nav-link" href=""><i class="bi bi-file-ruled"></i> Dashboard</a>
-        <a href=""> Reservas
-        </a>
+      <!-- Botao responsivo para telas menores -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegacao">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links do menu e formulario de pesquisa -->
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <div class="navbar-nav me-auto mb-2 mb-lg-0">
+          <a class="nav-link" href="/">
+            <i class="bi bi-house"></i> Home
+          </a>
+          <a class="nav-link" href="/povoamento">
+            <i class="bi bi-database-add"></i>
+            Povoamento Inicial
+          </a>
+          <a class="nav-link" href="/dashboard">
+            <i class="bi bi-bar-chart"></i> Dashboard
+          </a>
+          <a class="nav-link" href="/reservas">
+            <i class="bi bi-calendar-check"></i>
+            Reservas
+          </a>
+        </div>
+
+        <!-- Pesquisa de equipamentos por texto (POST /) -->
+        <form class="d-flex" role="search" method="POST" action="/">
+          <input class="form-control me-2" type="search" name="pesquisa" placeholder="Pesquisar equipamento..."
+            aria-label="Pesquisar" value="{{termo_pesquisa}}" />
+          <button class="btn btn-outline-primary" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
       </div>
     </div>
-    <!-- -->
+  </nav>
 
-    <!-- Local onde o conteúdo de cada página (.hbs) será inserido -->
+  <!-- Conteudo dinamico de cada view (.hbs) -->
+  <main class="container mb-5">
     {{{body}}}
-  </div>
+  </main>
 
-  <!-- Importação do JavaScript offline do Bootstrap -->
+  <!-- JavaScript offline do Bootstrap 5 -->
   <script src="/javascripts/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 
