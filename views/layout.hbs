@@ -16,43 +16,34 @@
 
 <body>
   <!-- Barra de navegacao principal do sistema -->
-  <!-- Barra de navegacao principal do sistema -->
-  <nav class="navbar navbar-expand-sm navbar-light
-           bg-light border-bottom mb-4">
+  <nav class="navbar navbar-expand-lg mb-4" style="background-color: #cfe2ff;">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="/">
-        <i class="bi bi-building"></i>
-        Centro de Atividades
+      <a class="navbar-brand" href="/">
+        <i class="bi bi-building"></i> Centro de Atividades
       </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegacao">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <div class="navbar-nav me-auto mb-2 mb-sm-0">
-          <a class="nav-link" href="/">
-            <i class="bi bi-house"></i> Home
-          </a>
-          <a class="nav-link" href="/povoamento">
-            <i class="bi bi-plus-circle"></i>
-            Povoamento inicial
-          </a>
-          <a class="nav-link" href="/dashboard">
-            <i class="bi bi-file-earmark-text"></i> Dashboard
-          </a>
-          <a class="nav-link" href="/reservas">
-            <i class="bi bi-calendar-check"></i>
-            Reservas
-          </a>
-        </div>
-
-        <!-- Formulario de pesquisa via indice de texto -->
-        <form class="d-flex" role="search" method="POST" action="/">
-          <input class="form-control me-2" type="search" name="pesquisa" placeholder="Nome do equipamento"
-            aria-label="Pesquisar" value="{{termo_pesquisa}}" />
-          <button class="btn btn-outline-primary text-nowrap" type="submit">
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="/"><i class="bi bi-house-door"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/povoamento"><i class="bi bi-plus-circle"></i> Povoamento inicial</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/equipamento/dashboard"><i class="bi bi-card-list"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/reserva/gerenciar"><i class="bi bi-calendar-check"></i> Reservas</a>
+          </li>
+        </ul>
+        <form class="d-flex" method="POST" action="/">
+          <input class="form-control me-2" type="search" name="termo" placeholder="Nome do equipamento"
+            value="{{termo}}" />
+          <button class="btn btn-outline-success" type="submit">
             <i class="bi bi-search"></i> Pesquisar
           </button>
         </form>
@@ -61,9 +52,9 @@
   </nav>
 
   <!-- Conteudo dinamico de cada view (.hbs) -->
-  <main class="container mb-5">
+  <div class="container pb-5">
     {{{body}}}
-  </main>
+  </div>
 
   <!-- JavaScript offline do Bootstrap 5 -->
   <script src="/javascripts/bootstrap/bootstrap.bundle.min.js"></script>

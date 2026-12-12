@@ -1,186 +1,230 @@
-// Importa os modelos relacionais do MySQL (Sequelize)
 const { Participante, Espaco, Reserva } = require('../model/modelos.js');
-
-// Importa o modelo não relacional do MongoDB
 const Equipamento = require('../model/modeloEquipamento.js');
 
-// GET Home page - página principal
-exports.get_tela_inicial = async function (req, res) {
+exports.get_tela_principal = async function (req, res) {
+    const equipamentos = await Equipamento.find({},
+        ['nome', 'categoria', 'quantidade_disponivel'],
+        { sort: { nome: 1 }, limit: 6 }
+    );
+
     const contexto = {
-        titulo_pagina: 'Reserva de Equipamentos',
+        titulo_pagina: 'Centro de Atividades',
+        equipamentos: equipamentos,
+        pesquisa: false,
+        termo: '',
     };
 
     res.render('index', contexto);
 };
 
+exports.pesquisa = async function (req, res) {
+    var termo = req.body.termo ? req.body.termo.trim() : '';
 
-// Povoa os bancos MySQL e MongoDB com dados iniciais
+    if (termo == '') {
+        return res.redirect('/');
+    }
+
+    const equipamentos = await Equipamento.find(
+        { $text: { $search: termo } },
+        ['nome', 'categoria', 'quantidade_disponivel'],
+        { sort: { nome: 1 }, limit: 6 }
+    );
+
+    const contexto = {
+        titulo_pagina: 'Resultados para "' + termo + '"',
+        equipamentos: equipamentos,
+        pesquisa: true,
+        termo: termo,
+    };
+
+    res.render('index', contexto);
+};
+
 exports.povoamento = async function (req, res) {
-    // Insere 3 participantes no MySQL
-    const participantes = await Participante.bulkCreate([
-        {
-            nome: 'Ana Martins',
-            email: 'ana.martins@evento.com',
-            telefone: '32999001122',
-        },
-        {
-            nome: 'Carla Souza',
-            email: 'carla.souza@evento.com',
-            telefone: '32999005566',
-        },
-        {
-            nome: 'Bruno Silva',
-            email: 'bruno.silva@evento.com',
-            telefone: '32999003344',
-        },
-    ]);
 
-    // Insere 3 espacos no MySQL
-    const espacos = await Espaco.bulkCreate([
-        {
-            nome: 'Auditorio',
-            capacidade_pessoas: 150,
-        },
-        {
-            nome: 'Sala de Reuniões',
-            capacidade_pessoas: 40,
-        },
-        {
-            nome: 'Laboratorio',
-            capacidade_pessoas: 30,
-        },
-    ]);
+    // Garantir que não seja criado duplicatas
+    await Reserva.destroy({ where: {} });
+    await Participante.destroy({ where: {} });
+    await Espaco.destroy({ where: {} });
+    // await Equipamento.deleteMany({});
 
-    // Insere 10 equipamentos distintos no MongoDB
-    const equipamentos = await Equipamento.insertMany([
-        {
-            nome: 'Projetor Epson PowerLite X49',
-            categoria: 'VIDEO',
-            quantidade_disponivel: 4,
-            detalhes: {
-                lumens: '3600 ANSI',
-                resolucao: 'XGA 1024x768',
-                saidas: 'HDMI e VGA',
-            },
-        },
-        {
-            nome: 'Projetor BenQ Full HD MH550',
-            categoria: 'VIDEO',
-            quantidade_disponivel: 0,
-            detalhes: {
-                lumens: '3500 ANSI',
-                resolucao: '1920x1080',
-            },
-        },
-        {
-            nome: 'Camera Sony Handycam 4K',
-            categoria: 'VIDEO',
-            quantidade_disponivel: 2,
-            detalhes: {
-                resolucao: '4K UHD',
-                zoom_optico: '20x',
-            },
-        },
-        {
-            nome: 'Tela de Projecao Retratil',
-            categoria: 'VIDEO',
-            quantidade_disponivel: 3,
-            detalhes: {
-                polegadas: 120,
-                formato: '16:9',
-            },
-        },
-        {
-            nome: 'Caixa de Som JBL EON615',
-            categoria: 'AUDIO',
-            quantidade_disponivel: 5,
-            detalhes: {
-                potencia: '1000W RMS',
-                conectividade: 'XLR e Bluetooth',
-            },
-        },
-        {
-            nome: 'Microfone Sem Fio Shure BLX24',
-            categoria: 'AUDIO',
-            quantidade_disponivel: 2,
-            detalhes: {
-                alcance: '90 metros',
-                frequencia: 'UHF',
-            },
-        },
-        {
-            nome: 'Mesa de Som Yamaha MG12XU',
-            categoria: 'AUDIO',
-            quantidade_disponivel: 0,
-            detalhes: {
-                canais: 12,
-                efeitos_digitais: true,
-            },
-        },
-        {
-            nome: 'Notebook Dell Latitude 5430',
-            categoria: 'INFORMATICA',
-            quantidade_disponivel: 6,
-            detalhes: {
-                processador: 'Intel Core i5',
-                memoria_ram: '16GB',
-                armazenamento: '512GB SSD',
-            },
-        },
-        {
-            nome: 'Roteador Wi-Fi 6 TP-Link AX55',
-            categoria: 'INFORMATICA',
-            quantidade_disponivel: 1,
-            detalhes: {
-                velocidade: '3000 Mbps',
-                bandas: 'Dual Band',
-            },
-        },
-        {
-            nome: 'Switch Gigabit 16 Portas',
-            categoria: 'INFORMATICA',
-            quantidade_disponivel: 3,
-            detalhes: {
-                portas: 16,
-                taxa_transferencia: '1000 Mbps',
-            },
-        },
-    ]);
+    const equipamentos_existentes = await Equipamento.find({});
+    for (var i = 0; i < equipamentos_existentes.length; i++) {
+        await Equipamento.deleteOne({ _id: equipamentos_existentes[i]._id });
+    }
 
-    // Insere 3 reservas usando os IDs gerados
-    await Reserva.bulkCreate([
-        {
-            data_uso: new Date('2026-12-15T09:00:00'),
-            periodo: 'MANHA',
-            quantidade: 1,
-            status: 'PENDENTE',
-            participante_id: participantes[0].id,
-            espaco_id: espacos[0].id,
-            equipamento_mongodb_id:
-                equipamentos[0]._id.toString(),
-        },
-        {
-            data_uso: new Date('2026-12-16T14:00:00'),
-            periodo: 'TARDE',
-            quantidade: 2,
-            status: 'CONFIRMADA',
-            participante_id: participantes[1].id,
-            espaco_id: espacos[1].id,
-            equipamento_mongodb_id:
-                equipamentos[4]._id.toString(),
-        },
-        {
-            data_uso: new Date('2026-12-17T19:00:00'),
-            periodo: 'NOITE',
-            quantidade: 1,
-            status: 'CANCELADA',
-            participante_id: participantes[2].id,
-            espaco_id: espacos[2].id,
-            equipamento_mongodb_id:
-                equipamentos[7]._id.toString(),
-        },
-    ]);
+    // 3 Participantes
+    const participante1 = await Participante.create({
+        nome: 'Ana Martins',
+        email: 'ana.martins@centro.com',
+        telefone: '32999001122',
+    });
 
-    // Redireciona para a tela principal após povoar
+    const participante2 = await Participante.create({
+        nome: 'Bruno Silva',
+        email: 'bruno.silva@centro.com',
+        telefone: '32999003344',
+    });
+
+    const participante3 = await Participante.create({
+        nome: 'Carla Souza',
+        email: 'carla.souza@centro.com',
+        telefone: '32999005566',
+    });
+
+    // 3 Espaços
+    const espaco1 = await Espaco.create({
+        nome: 'Auditório',
+        localizacao: 'Térreo',
+        capacidade_pessoas: 150,
+    });
+
+    const espaco2 = await Espaco.create({
+        nome: 'Laboratório',
+        localizacao: '1º Andar',
+        capacidade_pessoas: 30,
+    });
+
+    const espaco3 = await Espaco.create({
+        nome: 'Sala de Reuniões',
+        localizacao: '2º Andar',
+        capacidade_pessoas: 40,
+    });
+
+    // 10 Equipamentos distintos (AUDIO, VIDEO, INFORMATICA; >= 2 detalhes; qtd 0, 1..2, >= 3)
+    await Equipamento.create({
+        nome: 'Caixa de Som Portátil',
+        categoria: 'AUDIO',
+        quantidade_disponivel: 0,
+        detalhes: {
+            potencia: '150W RMS',
+            bateria: '8 horas',
+        },
+    });
+
+    await Equipamento.create({
+        nome: 'Computador Desktop',
+        categoria: 'INFORMATICA',
+        quantidade_disponivel: 3,
+        detalhes: {
+            processador: 'Intel Core i5',
+            memoria: '16 GB',
+            armazenamento: 'SSD 512 GB',
+        },
+    });
+
+    await Equipamento.create({
+        nome: 'Câmera de Vídeo',
+        categoria: 'VIDEO',
+        quantidade_disponivel: 4,
+        detalhes: {
+            resolucao: '4K Ultra HD',
+            zoom: '20x',
+        },
+    });
+
+    const eqMesaSom = await Equipamento.create({
+        nome: 'Mesa de Som',
+        categoria: 'AUDIO',
+        quantidade_disponivel: 3,
+        detalhes: {
+            canais: '12 canais',
+            efeitos: 'Reverb e Delay',
+        },
+    });
+
+    const eqMicrofone = await Equipamento.create({
+        nome: 'Microfone sem Fio',
+        categoria: 'AUDIO',
+        quantidade_disponivel: 2,
+        detalhes: {
+            frequencia: 'UHF',
+            alcance: '50 metros',
+        },
+    });
+
+    await Equipamento.create({
+        nome: 'Monitor',
+        categoria: 'INFORMATICA',
+        quantidade_disponivel: 6,
+        detalhes: {
+            tela: '24 polegadas',
+            conexao: 'HDMI',
+        },
+    });
+
+    const eqProjetor = await Equipamento.create({
+        nome: 'Projetor Multimídia',
+        categoria: 'VIDEO',
+        quantidade_disponivel: 2,
+        detalhes: {
+            lumens: '3600 ANSI Lumens',
+            resolucao: 'Full HD 1080p',
+            saidas: 'HDMI e VGA',
+        },
+    });
+
+    await Equipamento.create({
+        nome: 'Tela de Projeção',
+        categoria: 'VIDEO',
+        quantidade_disponivel: 0,
+        detalhes: {
+            dimensoes: '2,00m x 1,50m',
+            tipo: 'Retrátil',
+        },
+    });
+
+    await Equipamento.create({
+        nome: 'Notebook',
+        categoria: 'INFORMATICA',
+        quantidade_disponivel: 5,
+        detalhes: {
+            processador: 'AMD Ryzen 5',
+            memoria: '16 GB',
+            armazenamento: 'SSD 512 GB',
+        },
+    });
+
+    await Equipamento.create({
+        nome: 'Roteador Wi-Fi',
+        categoria: 'INFORMATICA',
+        quantidade_disponivel: 1,
+        detalhes: {
+            padrao: 'Wi-Fi 6',
+            portas: '4 portas Gigabit',
+        },
+    });
+
+    // Reservas de exemplo (1 em cada espaço, 1 equipamento por reserva, 3 status)
+    await Reserva.create({
+        data_uso: new Date('2026-12-10T12:00:00'),
+        periodo: 'MANHA',
+        quantidade: 1,
+        status: 'PENDENTE',
+        equipamento_mongodb_id: eqMicrofone._id.toString(),
+        participante_id: participante1.id,
+        espaco_id: espaco1.id,
+    });
+
+    await Reserva.create({
+        data_uso: new Date('2026-12-11T12:00:00'),
+        periodo: 'TARDE',
+        quantidade: 1,
+        status: 'CONFIRMADA',
+        equipamento_mongodb_id: eqMesaSom._id.toString(),
+        participante_id: participante2.id,
+        espaco_id: espaco3.id,
+    });
+
+    await Reserva.create({
+        data_uso: new Date('2026-12-12T12:00:00'),
+        periodo: 'NOITE',
+        quantidade: 1,
+        status: 'CANCELADA',
+        equipamento_mongodb_id: eqProjetor._id.toString(),
+        participante_id: participante3.id,
+        espaco_id: espaco2.id,
+    });
+
     res.redirect('/');
 };

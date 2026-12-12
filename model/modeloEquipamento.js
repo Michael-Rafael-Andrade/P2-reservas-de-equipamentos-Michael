@@ -13,7 +13,7 @@ const EquipamentoSchema = new mongoose.Schema(
         categoria: {
             type: String,
             required: true,
-            enum: ['AUDIO', 'VIDEO', 'INFORMATICA'],
+            // enum: ['AUDIO', 'VIDEO', 'INFORMATICA'],
         },
         // Quantidade em estoque (minimo 0)
         quantidade_disponivel: {
@@ -29,6 +29,7 @@ const EquipamentoSchema = new mongoose.Schema(
     },
     {
         // Timestamps com nomes personalizados
+        collection: 'equipamento',
         timestamps: {
             createdAt: 'criado_em',
             updatedAt: 'atualizado_em',
@@ -40,10 +41,7 @@ const EquipamentoSchema = new mongoose.Schema(
 EquipamentoSchema.index({ nome: 'text' });
 
 // Compila o modelo Equipamento a partir do schema
-const Equipamento = mongoose.model(
-    'Equipamento',
-    EquipamentoSchema
-);
+const Equipamento = mongoose.model('Equipamento', EquipamentoSchema);
 
 // Exporta o modelo para uso nos controllers
 module.exports = Equipamento;

@@ -112,12 +112,12 @@ Reserva.init(
 // Relacionamentos:
 // Relacionamento 1:N (Participante -> Reserva)
 Participante.hasMany(Reserva, {
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
     foreignKey: {
         name: 'participante_id',
         allowNull: false,
     },
-    onDelete: 'CASCADE',
-    onUpdate: 'RESTRICT',
 });
 
 Reserva.belongsTo(Participante, {
@@ -125,18 +125,16 @@ Reserva.belongsTo(Participante, {
         name: 'participante_id',
         allowNull: false,
     },
-    onDelete: 'CASCADE',
-    onUpdate: 'RESTRICT',
 });
 
 // Relacionamento 1:N (Espaco -> Reserva)
 Espaco.hasMany(Reserva, {
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
     foreignKey: {
         name: 'espaco_id',
         allowNull: false,
     },
-    onDelete: 'CASCADE',
-    onUpdate: 'RESTRICT',
 });
 
 Reserva.belongsTo(Espaco, {
@@ -144,14 +142,12 @@ Reserva.belongsTo(Espaco, {
         name: 'espaco_id',
         allowNull: false,
     },
-    onDelete: 'CASCADE',
-    onUpdate: 'RESTRICT',
 });
 
 
 
-// sincronizar o modelo criado com o banco de dados
-sequelize.sync({ alter: true }).then(() => {
+// // sincronizar o modelo criado com o banco de dados
+sequelize.sync({  }).then(() => {
     // alter true, para aplicar alterações de código no BD
     console.log('Modelos sincronizados com o banco de dados.');
 }).catch((error) => {

@@ -3,9 +3,10 @@ var router = express.Router();
 var controllerIndex = require('../controller/controllerIndex');
 
 /* GET home page - página inicial */
-router.get('/', controllerIndex.get_tela_inicial);
+router.get('/', controllerIndex.get_tela_principal);
+
 /* POST pesquisa por indice de texto no MongoDB */
-// router.post('/', controllerIndex.post_pesquisa);
+router.post('/', controllerIndex.pesquisa);
 
 /* GET povoamento inicial dos bancos */
 router.get('/povoamento', controllerIndex.povoamento);
