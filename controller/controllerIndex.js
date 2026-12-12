@@ -42,10 +42,11 @@ exports.pesquisa = async function (req, res) {
 };
 
 exports.povoamento = async function (req, res) {
-    // para destruir os arquivos no banco de dados para testes
+    // utilizado somente para não quebrar a aplicação na hora do povoamento relacional, serve para destruir os arquivos no banco de dados relacional para testes
     await Reserva.destroy({ where: {} });
     await Participante.destroy({ where: {} });
     await Espaco.destroy({ where: {} });
+    // fim
 
     const equipamentos_existentes = await Equipamento.find({});
     for (var i = 0; i < equipamentos_existentes.length; i++) {
