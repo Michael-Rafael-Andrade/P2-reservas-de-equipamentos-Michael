@@ -61,6 +61,50 @@ Espaco.init(
     },
 );
 
+class Reserva extends Model { } // classe herdando de model
+
+Reserva.init(
+    {
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+        },
+        data_uso: {
+            type: DataTypes.DATE,
+            allowNull: false, // obrigatório
+        },
+        periodo: {
+            type: DataTypes.ENUM('MANHA', 'TARDE', 'NOITE'),
+            allowNull: false,
+            // valores utilizados na aplicação: MANHA, TARDE, NOITE
+        },
+        quantidade: {
+            type: DataTypes.INTEGER,
+            allowNull: false, // obrigatório
+        },
+        status: {
+            type: DataTypes.STRING,
+            allowNull: false, // obrigatório
+            // valor padrão PENDENTE
+            defaultValue: "PENDENTE",
+        },
+        equipamento_mongodb_id: {
+            type: DataTypes.STRING,
+            allowNull: false, // obrigatório
+            // armazenar o _id do equipamento do MongoDB convertido para texto
+            comment: "Armazena o _id do equipamento do MongoDB convertido para texto",
+        },
+    },
+    {
+        // configurações aidicionais do modelo
+        sequelize, // para estabelecer conexão com BD
+        freezeTableName: true, // nome da tabela igual ao nome da classe
+        createdAt: 'criada_em', // nome do atributo 'createdAt'
+        updatedAt: 'atualizada_em', // nome do atributo 'updatedAt'
+    },
+);
+
 // Relacionamento
 
 
