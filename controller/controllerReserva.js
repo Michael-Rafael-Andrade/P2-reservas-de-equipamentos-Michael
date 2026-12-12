@@ -8,9 +8,9 @@ exports.cria_get = async function (req, res) {
         { _id: id },
         ['nome', 'categoria', 'quantidade_disponivel']
     );
-    const equipamento = lista[0];
+    var equipamento = lista[0];
 
-    var disponivel = equipamento.quantidade_disponivel > 0;
+    var disponivel = equipamento && equipamento.quantidade_disponivel > 0;
     var espacos = [];
 
     if (disponivel) {
@@ -68,7 +68,7 @@ exports.gerenciar = async function (req, res) {
         where: {
             status: { [Op.in]: ['PENDENTE', 'CONFIRMADA', 'CANCELADA'] },
         },
-        order: [['criada_em', 'DESC']],
+        order: [['criado_em', 'DESC']],
     });
 
     var reservas = [];
@@ -80,15 +80,15 @@ exports.gerenciar = async function (req, res) {
 
         reservas.push({
             id: r.id,
-            criada_em: r.criada_em.toLocaleDateString('pt-BR'),
-            participante_nome: participante.nome,
-            espaco_nome: espaco.nome,
+            criado_em: r.criado_em.toLocaleDateString('pt-BR'),
+            participante_nome: participante ? participante.nome : '',
+            espaco_nome: espaco ? espaco.nome : '',
             equipamento_nome: equipamento ? equipamento.nome : '',
             data_uso: r.data_uso.toLocaleDateString('pt-BR'),
             periodo: r.periodo,
             quantidade: r.quantidade,
             status: r.status,
-            atualizada_em: r.atualizada_em.toLocaleDateString('pt-BR'),
+            atualizado_em: r.atualizado_em.toLocaleDateString('pt-BR'),
         });
     }
 

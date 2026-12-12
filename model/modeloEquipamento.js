@@ -13,7 +13,7 @@ const EquipamentoSchema = new mongoose.Schema(
         categoria: {
             type: String,
             required: true,
-            // enum: ['AUDIO', 'VIDEO', 'INFORMATICA'],
+            enum: ['AUDIO', 'VIDEO', 'INFORMATICA'],
         },
         // Quantidade em estoque (minimo 0)
         quantidade_disponivel: {

@@ -5,7 +5,7 @@ exports.detalhes = async function (req, res) {
     var equipamento = await Equipamento.findById(id);
 
     var lista_detalhes = [];
-    if (equipamento.detalhes) {
+    if (equipamento && equipamento.detalhes) {
         var chaves = Object.keys(equipamento.detalhes);
         for (var i = 0; i < chaves.length; i++) {
             var chave = chaves[i];

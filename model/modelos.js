@@ -61,7 +61,7 @@ Espaco.init(
         sequelize, // para estabelecer conexão com BD
         freezeTableName: true, // nome da tabela igual ao nome da classe
         createdAt: 'criado_em', // nome do atributo 'createdAt'
-        updatedAt: 'atualizado_em', // nome do atributo 'updatedAt'
+        updatedAt: 'atualizado_em' // nome do atributo 'updatedAt'
     },
 );
 
@@ -104,8 +104,8 @@ Reserva.init(
         // configurações aidicionais do modelo
         sequelize, // para estabelecer conexão com BD
         freezeTableName: true, // nome da tabela igual ao nome da classe
-        createdAt: 'criada_em', // nome do atributo 'createdAt'
-        updatedAt: 'atualizada_em', // nome do atributo 'updatedAt'
+        createdAt: 'criado_em', // nome do atributo 'createdAt'
+        updatedAt: 'atualizado_em' // nome do atributo 'updatedAt'
     },
 );
 
@@ -147,7 +147,7 @@ Reserva.belongsTo(Espaco, {
 
 
 // // sincronizar o modelo criado com o banco de dados
-sequelize.sync({  }).then(() => {
+sequelize.sync({ alter: true }).then(() => {
     // alter true, para aplicar alterações de código no BD
     console.log('Modelos sincronizados com o banco de dados.');
 }).catch((error) => {

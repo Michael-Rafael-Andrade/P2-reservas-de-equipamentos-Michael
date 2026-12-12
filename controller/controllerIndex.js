@@ -2,7 +2,8 @@ const { Participante, Espaco, Reserva } = require('../model/modelos.js');
 const Equipamento = require('../model/modeloEquipamento.js');
 
 exports.get_tela_principal = async function (req, res) {
-    const equipamentos = await Equipamento.find({},
+    const equipamentos = await Equipamento.find(
+        {},
         ['nome', 'categoria', 'quantidade_disponivel'],
         { sort: { nome: 1 }, limit: 6 }
     );
@@ -41,19 +42,16 @@ exports.pesquisa = async function (req, res) {
 };
 
 exports.povoamento = async function (req, res) {
-
-    // Garantir que não seja criado duplicatas
+    // para destruir os arquivos no banco de dados para testes
     await Reserva.destroy({ where: {} });
     await Participante.destroy({ where: {} });
     await Espaco.destroy({ where: {} });
-    // await Equipamento.deleteMany({});
 
     const equipamentos_existentes = await Equipamento.find({});
     for (var i = 0; i < equipamentos_existentes.length; i++) {
         await Equipamento.deleteOne({ _id: equipamentos_existentes[i]._id });
     }
 
-    // 3 Participantes
     const participante1 = await Participante.create({
         nome: 'Ana Martins',
         email: 'ana.martins@centro.com',
@@ -72,7 +70,6 @@ exports.povoamento = async function (req, res) {
         telefone: '32999005566',
     });
 
-    // 3 Espaços
     const espaco1 = await Espaco.create({
         nome: 'Auditório',
         localizacao: 'Térreo',
@@ -91,7 +88,6 @@ exports.povoamento = async function (req, res) {
         capacidade_pessoas: 40,
     });
 
-    // 10 Equipamentos distintos (AUDIO, VIDEO, INFORMATICA; >= 2 detalhes; qtd 0, 1..2, >= 3)
     await Equipamento.create({
         nome: 'Caixa de Som Portátil',
         categoria: 'AUDIO',
@@ -195,7 +191,6 @@ exports.povoamento = async function (req, res) {
         },
     });
 
-    // Reservas de exemplo (1 em cada espaço, 1 equipamento por reserva, 3 status)
     await Reserva.create({
         data_uso: new Date('2026-12-10T12:00:00'),
         periodo: 'MANHA',

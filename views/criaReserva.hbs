@@ -7,46 +7,46 @@
 <hr />
 
 {{#if disponivel}}
-<form method="POST" action="/reserva/cria/{{equipamento._id}}">
-    <div class="mb-3">
-        <label for="data_uso" class="form-label">Data de uso</label>
-        <input type="date" name="data_uso" id="data_uso" class="form-control" required />
-    </div>
+    <form method="POST" action="/reserva/cria/{{equipamento._id}}">
+        <div class="mb-3">
+            <label for="data_uso" class="form-label">Data de uso</label>
+            <input type="date" name="data_uso" id="data_uso" class="form-control" required />
+        </div>
 
-    <div class="mb-3">
-        <label for="periodo" class="form-label">Período</label>
-        <select name="periodo" id="periodo" class="form-select" required>
-            <option value="MANHA">Manhã</option>
-            <option value="TARDE">Tarde</option>
-            <option value="NOITE">Noite</option>
-        </select>
-    </div>
+        <div class="mb-3">
+            <label for="periodo" class="form-label">Período</label>
+            <select name="periodo" id="periodo" class="form-select" required>
+                <option value="MANHA">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+            </select>
+        </div>
 
-    <div class="mb-3">
-        <label for="quantidade" class="form-label">Quantidade</label>
-        <input type="number" name="quantidade" id="quantidade" value="1" min="1"
-            max="{{equipamento.quantidade_disponivel}}" class="form-control" required />
-    </div>
+        <div class="mb-3">
+            <label for="quantidade" class="form-label">Quantidade</label>
+            <input type="number" name="quantidade" id="quantidade" value="1" min="1"
+                max="{{equipamento.quantidade_disponivel}}" class="form-control" required />
+        </div>
 
-    <div class="mb-3">
-        <label for="espaco_id" class="form-label">Espaço</label>
-        <select name="espaco_id" id="espaco_id" class="form-select" required>
-            {{#each espacos}}
-            <option value="{{this.id}}">{{this.nome}} — {{this.localizacao}}</option>
-            {{/each}}
-        </select>
-    </div>
+        <div class="mb-3">
+            <label for="espaco_id" class="form-label">Espaço</label>
+            <select name="espaco_id" id="espaco_id" class="form-select" required>
+                {{#each espacos}}
+                    <option value="{{this.id}}">{{this.nome}} — {{this.localizacao}}</option>
+                {{/each}}
+            </select>
+        </div>
 
-    <a href="/" class="btn btn-secondary me-2">
+        <a href="/" class="btn btn-secondary me-2">
+            <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-calendar-check"></i> Confirmar reserva
+        </button>
+    </form>
+{{else}}
+    <p>Equipamento indisponível para reserva.</p>
+    <a href="/" class="btn btn-secondary">
         <i class="bi bi-arrow-left"></i> Voltar
     </a>
-    <button type="submit" class="btn btn-success">
-        <i class="bi bi-calendar-check"></i> Confirmar reserva
-    </button>
-</form>
-{{else}}
-<p>Equipamento indisponível para reserva.</p>
-<a href="/" class="btn btn-secondary">
-    <i class="bi bi-arrow-left"></i> Voltar
-</a>
 {{/if}}

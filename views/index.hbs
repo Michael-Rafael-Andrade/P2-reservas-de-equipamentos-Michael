@@ -1,19 +1,19 @@
 {{#if pesquisa}}
-<h2 class="mb-4">Resultados para "{{termo}}"</h2>
+    <h2 class="mb-4">Resultados para "{{termo}}"</h2>
 {{/if}}
 
 {{#if equipamentos}}
-<div class="row row-cols-1 row-cols-md-3 g-4">
-    {{#each equipamentos}}
-    <div class="col">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">{{this.nome}}</h5>
-                <p class="card-text mb-1">Categoria: {{this.categoria}}</p>
-                <p class="card-text">Disponíveis: {{this.quantidade_disponivel}}</p>
-            </div>
-            <div class="card-footer text-end">
-                <a href="/equipamento/detalhes/{{this.id}}" class="btn btn-light border me-2">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {{#each equipamentos}}
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{this.nome}}</h5>
+                    <p class="card-text mb-1">Categoria: {{this.categoria}}</p>
+                    <p class="card-text">Disponíveis: {{this.quantidade_disponivel}}</p>
+                </div>
+                <div class="card-footer text-end">
+                    <a href="/equipamento/detalhes/{{this.id}}" class="btn btn-light border me-2">
                     <i class="bi bi-info-circle"></i> Detalhes
                 </a>
                 <a href="/reserva/cria/{{this.id}}" class="btn btn-success">
@@ -22,12 +22,12 @@
             </div>
         </div>
     </div>
-    {{/each}}
+{{/each}}
 </div>
 {{else}}
 {{#if pesquisa}}
-<p><i>Nenhum equipamento encontrado para a pesquisa realizada.</i></p>
+    <p><b><i>Nenhum equipamento encontrado para a pesquisa realizada.</i></b></p>
 {{else}}
-<p><i>Nenhum equipamento cadastrado.</i></p>
+    <p><b><i>Nenhum equipamento cadastrado.</i></b></p>
 {{/if}}
 {{/if}}
