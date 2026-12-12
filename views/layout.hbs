@@ -1,10 +1,39 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>{{title}}</title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <title>{{titulo_pagina}}</title>
+  <!-- Importação do CSS offline do Bootstrap -->
+  <link rel="stylesheet" href="/stylesheets/bootstrap/bootstrap.min.css" />
+  <!-- Importação do CSS complementar da aplicação -->
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <!-- Configuração de design responsivo (Mobile First) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+
+<body>
+  <!-- Container principal do Bootstrap -->
+  <div class="container">
+
+    <!-- Em desenvolvimento -->
+    <div>
+      <div class="navbar-nav">
+        <a class="nav-link" href="/"><i class="bi bi-house"></i> Home</a>
+        <a class="nav-link" href=""><i class="bi bi-file-plus"></i> Povoamento inicial</a>
+        <a class="nav-link" href=""><i class="bi bi-file-ruled"></i> Dashboard</a>
+        <a href=""> Reservas
+        </a>
+      </div>
+    </div>
+    <!-- -->
+
+    <!-- Local onde o conteúdo de cada página (.hbs) será inserido -->
     {{{body}}}
-  </body>
+  </div>
+
+  <!-- Importação do JavaScript offline do Bootstrap -->
+  <script src="/javascripts/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+
 </html>
