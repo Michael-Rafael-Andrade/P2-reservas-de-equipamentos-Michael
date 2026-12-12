@@ -1,2 +1,31 @@
-<h1>{{titulo_pagina}}</h1>
-<p>Welcome to {{titulo_pagina}}</p>
+{{#if pesquisa_realizada}}
+<h2 class="mb-4">Resultados para "{{termo_pesquisa}}"</h2>
+{{/if}}
+
+{{#if possui_equipamentos}}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {{#each equipamentos}}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{this.nome}}</h5>
+                <p class="card-text mb-1">Categoria: {{this.categoria}}</p>
+                <p class="card-text">Disponíveis: {{this.quantidade_disponivel}}</p>
+                <a href="/equipamento/detalhes/{{this.id}}" class="btn btn-primary btn-sm me-2">Detalhes</a>
+                <a href="/reserva/cria/{{this.id}}" class="btn btn-success btn-sm">Reservar</a>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{else}}
+{{#if pesquisa_realizada}}
+<div class="fw-bold fst-italic">
+    Nenhum equipamento encontrado para "{{termo_pesquisa}}".
+</div>
+{{else}}
+<div class="fw-bold fst-italic">
+    Nenhum equipamento cadastrado.
+</div>
+{{/if}}
+{{/if}}

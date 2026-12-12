@@ -13,6 +13,7 @@ exports.get_tela_inicial = async function (req, res) {
     res.render('index', contexto);
 };
 
+
 // Povoa os bancos MySQL e MongoDB com dados iniciais
 exports.povoamento = async function (req, res) {
     // Insere 3 participantes no MySQL

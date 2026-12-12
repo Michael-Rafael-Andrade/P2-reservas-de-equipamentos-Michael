@@ -47,6 +47,10 @@ Espaco.init(
             type: DataTypes.STRING,
             allowNull: false, // obrigatório
         },
+        localizacao: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
         capacidade_pessoas: {
             type: DataTypes.INTEGER,
             allowNull: false, // obrigatório
